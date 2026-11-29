@@ -6,7 +6,7 @@ tags: [social-media, comments, customer-feedback, social-listening, research]
 metadata:
   author: SocialMediaScraper
   version: "1.1.0"
-  runtime: [codex, claude-code]
+  runtime: "codex, claude-code"
 permissions:
   filesystem: workspace-only
   network: socialmediascraper.org
