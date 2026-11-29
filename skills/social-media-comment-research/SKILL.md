@@ -1,6 +1,8 @@
 ---
 name: social-media-comment-research
 description: Analyze supported public social media comments with SocialMediaScraper for recurring questions, objections, customer feedback and source-backed social listening.
+license: MIT
+tags: [social-media, comments, customer-feedback, social-listening, research]
 ---
 
 # SocialMediaScraper: Public comment research
