@@ -1,6 +1,8 @@
 ---
 name: socialmediascraper-api
 description: Retrieve public social media profiles, posts, comments and video transcripts through SocialMediaScraper MCP or the REST API for creator discovery, competitor research, social listening and RAG.
+license: MIT
+tags: [social-media, api, mcp, research, automation]
 ---
 
 # SocialMediaScraper for AI agents
