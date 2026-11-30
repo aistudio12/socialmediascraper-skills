@@ -1,6 +1,8 @@
 ---
 name: youtube-video-evidence-brief
 description: Use SocialMediaScraper YouTube search, metadata and available transcripts to create a source-backed research brief for a specific question.
+metadata:
+  tags: "social-media, youtube-video-evidence-brief"
 ---
 
 # SocialMediaScraper: YouTube evidence briefs

@@ -1,6 +1,8 @@
 ---
 name: tiktok-creator-shortlist
 description: Find relevant TikTok creators with SocialMediaScraper public search, profiles and video evidence; produce a sourced shortlist for human review.
+metadata:
+  tags: "social-media, tiktok-creator-shortlist"
 ---
 
 # SocialMediaScraper: TikTok creator shortlists

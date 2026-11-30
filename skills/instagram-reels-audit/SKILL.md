@@ -1,6 +1,8 @@
 ---
 name: instagram-reels-audit
 description: Audit a bounded sample of Instagram Reels using SocialMediaScraper to compare formats, topics and visible engagement with source links.
+metadata:
+  tags: "social-media, instagram-reels-audit"
 ---
 
 # SocialMediaScraper: Instagram Reels competitor audit

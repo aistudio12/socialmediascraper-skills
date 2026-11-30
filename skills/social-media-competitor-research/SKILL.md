@@ -1,6 +1,8 @@
 ---
 name: social-media-competitor-research
 description: Research competitors’ public social profiles, posts and videos with SocialMediaScraper and create a source-backed content strategy comparison.
+metadata:
+  tags: "social-media, competitor-research"
 ---
 
 # SocialMediaScraper: Competitor content research

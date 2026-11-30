@@ -1,6 +1,8 @@
 ---
 name: social-media-transcript-research
 description: Retrieve available public video transcripts with SocialMediaScraper for source-backed summaries, video research and retrieval-augmented generation.
+metadata:
+  tags: "social-media, transcript-research"
 ---
 
 # SocialMediaScraper: Video transcript research

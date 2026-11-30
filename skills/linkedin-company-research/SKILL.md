@@ -1,6 +1,8 @@
 ---
 name: linkedin-company-research
 description: Research public LinkedIn company information, posts and advertised jobs with SocialMediaScraper to prepare a sourced business-research brief.
+metadata:
+  tags: "social-media, linkedin-company-research"
 ---
 
 # SocialMediaScraper: LinkedIn company research

@@ -1,6 +1,8 @@
 ---
 name: facebook-ad-creative-research
 description: Research supported public Facebook Ad Library records with SocialMediaScraper to compare ad messages, creative themes and available transcripts.
+metadata:
+  tags: "social-media, facebook-ad-creative-research"
 ---
 
 # SocialMediaScraper: Facebook ad creative research

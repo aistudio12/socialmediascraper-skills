@@ -1,6 +1,8 @@
 ---
 name: social-media-creator-discovery
 description: Find and compare relevant creators using SocialMediaScraper public profile/search/post APIs, with sourced shortlists and clear selection criteria.
+metadata:
+  tags: "social-media, creator-discovery"
 ---
 
 # SocialMediaScraper: Creator discovery and shortlisting

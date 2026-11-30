@@ -1,6 +1,8 @@
 ---
 name: social-content-change-report
 description: Compare an authorized saved baseline with a new bounded SocialMediaScraper public-content sample to report observed additions and metric changes.
+metadata:
+  tags: "social-media, content-change-report"
 ---
 
 # SocialMediaScraper: Social content change reports
