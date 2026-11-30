@@ -1,6 +1,8 @@
 ---
 name: threads-topic-research
 description: Research public Threads discussions using SocialMediaScraper search, profiles/posts and exact post details, with sourced themes and coverage limits.
+metadata:
+  tags: "social-media, threads-topic-research"
 ---
 
 # SocialMediaScraper: Threads topic research
