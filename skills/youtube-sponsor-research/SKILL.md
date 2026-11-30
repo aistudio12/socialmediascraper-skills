@@ -2,7 +2,18 @@
 name: youtube-sponsor-research
 description: Research sponsorship evidence returned by SocialMediaScraper YouTube video sponsor and metadata operations for a sourced partnership-research list.
 metadata:
-  tags: "social-media, youtube-sponsor-research"
+  tags: social-media, youtube-sponsor-research
+  author: SocialMediaScraper
+  version: 1.0.0
+  runtime: codex, claude-code
+license: MIT
+permissions:
+  filesystem: workspace-only
+  network: socialmediascraper.org
+  shell_exec: true
+  env:
+    - SOCIALSCRAPER_API_KEY
+    - SOCIALMEDIASCRAPER_API_KEY
 ---
 
 # SocialMediaScraper: YouTube sponsor evidence research
@@ -43,3 +54,10 @@ Verified against the public OpenAPI contract on 2026-11-29. Use these operation 
 - OpenAPI: https://socialmediascraper.org/openapi.json
 - MCP setup: https://socialmediascraper.org/mcp/
 - Current prices: https://socialmediascraper.org/pricing/
+
+
+## Platform manifest and validation scope
+
+This aSkills distribution adds explicit manifest declarations to the [original MIT workflow](https://github.com/aistudio12/socialmediascraper-skills/blob/e42723077247538117c5dd5c92c65c65d85ba50a/skills/youtube-sponsor-research/SKILL.md). The original procedural body above is unchanged. Runtime names identify intended customer-controlled clients, not verified compatibility. Permissions document the intended workspace and authenticated official-domain boundary; this Markdown does not enforce a sandbox. Optional REST/curl steps use the customer's environment key. Installing these instructions is free; live data API requests require customer OAuth/API Key, prepaid balance and current operation/page prices. No paid data request, model run or end-to-end client test was performed for this distribution.
+
+[Official website](https://socialmediascraper.org/) · [Setup and docs](https://socialmediascraper.org/docs) · [API catalog](https://socialmediascraper.org/apis) · [Pricing](https://socialmediascraper.org/pricing)
