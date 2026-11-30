@@ -1,6 +1,8 @@
 ---
 name: youtube-sponsor-research
 description: Research sponsorship evidence returned by SocialMediaScraper YouTube video sponsor and metadata operations for a sourced partnership-research list.
+metadata:
+  tags: "social-media, youtube-sponsor-research"
 ---
 
 # SocialMediaScraper: YouTube sponsor evidence research
