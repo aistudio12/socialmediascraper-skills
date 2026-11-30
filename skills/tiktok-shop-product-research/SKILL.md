@@ -1,6 +1,8 @@
 ---
 name: tiktok-shop-product-research
 description: Compare supported TikTok Shop product listings and public review samples through SocialMediaScraper for product and merchandising research.
+metadata:
+  tags: "social-media, tiktok-shop-product-research"
 ---
 
 # SocialMediaScraper: TikTok Shop product research
