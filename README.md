@@ -2,6 +2,8 @@
 
 Skills for developers and AI agents using [SocialMediaScraper](https://socialmediascraper.org/) to research public social media data. This package contains agent instructions, not a standalone MCP server or a guarantee of free API calls.
 
+This collection contains **20 distinct research workflows**, including campaign reporting, evidence-backed content briefs and customer FAQ research. Client metadata names intended runtimes; it does not certify a paid end-to-end execution.
+
 ## Included Skills
 
 | Folder | Workflow |
@@ -83,3 +85,6 @@ Each Skill is self-contained and describes a distinct research output. API usage
 | [`pinterest-board-research`](skills/pinterest-board-research/SKILL.md) | Pinterest board and pin research |
 | [`youtube-sponsor-research`](skills/youtube-sponsor-research/SKILL.md) | YouTube sponsor evidence research |
 | [`social-content-change-report`](skills/social-content-change-report/SKILL.md) | Social content change reports |
+| [`social-media-campaign-report`](skills/social-media-campaign-report/SKILL.md) | Campaign-cohort performance reports with comparable metric definitions and attribution limits |
+| [`social-media-content-brief`](skills/social-media-content-brief/SKILL.md) | Original content briefs supported by sampled posts and audience questions |
+| [`social-media-faq-research`](skills/social-media-faq-research/SKILL.md) | Customer FAQ backlogs with cited questions and separately verified first-party answers |
