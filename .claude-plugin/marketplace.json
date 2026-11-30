@@ -5,14 +5,14 @@
     "url": "https://socialmediascraper.org/"
   },
   "metadata": {
-    "description": "17 MIT social media research skills. Installation is free; data operations require customer OAuth/API keys and prepaid API balance. No paid end-to-end runtime testing is claimed.",
-    "version": "1.0.0"
+    "description": "20 MIT social media research skills. Installation is free; data operations require customer OAuth/API keys and prepaid API balance. No paid end-to-end runtime testing is claimed.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "socialmediascraper-research",
       "source": "./",
-      "description": "17 MIT social media research skills. Installation is free; data operations require customer OAuth/API keys and prepaid API balance. No paid end-to-end runtime testing is claimed."
+      "description": "20 MIT social media research skills. Installation is free; data operations require customer OAuth/API keys and prepaid API balance. No paid end-to-end runtime testing is claimed."
     }
   ]
 }
