@@ -1,6 +1,8 @@
 ---
 name: reddit-product-feedback
 description: Analyze relevant public Reddit discussions with SocialMediaScraper to identify product questions, objections and feature requests with cited examples.
+metadata:
+  tags: "social-media, reddit-product-feedback"
 ---
 
 # SocialMediaScraper: Reddit product feedback research
