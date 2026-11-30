@@ -1,6 +1,8 @@
 ---
 name: pinterest-board-research
 description: Use SocialMediaScraper public Pinterest search, board and pin metadata to research content themes and organize a source-linked inspiration brief.
+metadata:
+  tags: "social-media, pinterest-board-research"
 ---
 
 # SocialMediaScraper: Pinterest board and pin research
