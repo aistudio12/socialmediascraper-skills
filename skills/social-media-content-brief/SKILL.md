@@ -5,9 +5,16 @@ license: MIT
 metadata:
   compatibility: Requires a compatible assistant and customer-authorized SocialMediaScraper OAuth or API key with prepaid balance for live data. Client runtime and paid end-to-end execution are not certified.
   author: SocialMediaScraper
-  version: "1.0.0"
-  runtime: "claude-code, codex"
-  tags: "social-media, content-planning, content-briefs, marketing-research"
+  version: 1.0.0
+  runtime: claude-code, codex
+  tags: social-media, content-planning, content-briefs, marketing-research
+permissions:
+  filesystem: workspace-only
+  network: socialmediascraper.org
+  shell_exec: true
+  env:
+    - SOCIALSCRAPER_API_KEY
+    - SOCIALMEDIASCRAPER_API_KEY
 ---
 
 # SocialMediaScraper: Evidence-backed content briefs
@@ -43,3 +50,10 @@ Return the sampling method, evidence links, missing coverage and assumptions wit
 - [Current pricing](https://socialmediascraper.org/pricing/)
 
 Get your own customer API key on the website and review the current documentation and prices before a live data request. Installing this Skill and planning a request do not fund API calls.
+
+
+## Platform manifest and validation scope
+
+This aSkills distribution adds explicit manifest declarations to the [original MIT workflow](https://github.com/aistudio12/socialmediascraper-skills/blob/e42723077247538117c5dd5c92c65c65d85ba50a/skills/social-media-content-brief/SKILL.md). The original procedural body above is unchanged. Runtime names identify intended customer-controlled clients, not verified compatibility. Permissions document the intended workspace and authenticated official-domain boundary; this Markdown does not enforce a sandbox. Optional REST/curl steps use the customer's environment key. Installing these instructions is free; live data API requests require customer OAuth/API Key, prepaid balance and current operation/page prices. No paid data request, model run or end-to-end client test was performed for this distribution.
+
+[Official website](https://socialmediascraper.org/) · [Setup and docs](https://socialmediascraper.org/docs) · [API catalog](https://socialmediascraper.org/apis) · [Pricing](https://socialmediascraper.org/pricing)
