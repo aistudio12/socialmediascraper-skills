@@ -1,6 +1,8 @@
 ---
 name: x-brand-conversation-research
 description: Use SocialMediaScraper X/Twitter public search and post/profile data to create an evidence-backed topic or brand conversation brief.
+metadata:
+  tags: "social-media, x-brand-conversation-research"
 ---
 
 # SocialMediaScraper: X brand conversation research
