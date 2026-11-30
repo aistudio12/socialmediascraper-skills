@@ -35,3 +35,11 @@ Deliver the FAQ backlog, sourced draft answers where available, evidence appendi
 ## Verification scope
 
 This workflow supports research and drafting. It does not certify product policies, authorize public replies, prove customer-wide prevalence or claim a paid API/client end-to-end test. Keep audience questions, verified answers and editorial recommendations distinct.
+
+## Official website and API access
+
+- [SocialMediaScraper official website](https://socialmediascraper.org/)
+- [API documentation](https://socialmediascraper.org/docs/)
+- [Current pricing](https://socialmediascraper.org/pricing/)
+
+Get your own customer API key on the website and review the current documentation and prices before a live data request. Installing this Skill and planning a request do not fund API calls.
