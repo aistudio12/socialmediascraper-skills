@@ -2,7 +2,7 @@
 
 Use [SocialMediaScraper](https://socialmediascraper.org/) to obtain supported public social profiles, posts, comments, search results and available video transcripts. This guide contains integration examples, not retrieved research data. No paid data request was executed to prepare these examples.
 
-The public contract verified on 2026-11-29 is version `2026-11-23.2`, with 197 customer operations across 25 platform groups. The current [OpenAPI](https://socialmediascraper.org/openapi.json), [operation catalog](https://socialmediascraper.org/apis/) and [price list](https://socialmediascraper.org/pricing/) take precedence over examples. Inputs, methods, pagination and result fields vary by operation; do not assume every route is GET or every platform returns identical JSON fields.
+The public contract verified on 2026-11-29 is version `2026-11-23.2`, with 197 customer operations across 25 platform groups. The current [OpenAPI](https://socialmediascraper.org/openapi.json), [operation catalog](https://socialmediascraper.org/apis/) and [price list](https://socialmediascraper.org/pricing/) take precedence over examples. These examples retain that dated schema snapshot; they are not a guarantee that every optional field, response status or price matches the current service. A fresh unauthenticated OpenAPI read on 2026-12-06 returned HTTP 403 in the contributor environment, so no new live contract verification is claimed for this revision. Inputs, methods, pagination and result fields vary by operation; do not assume every route is GET or every platform returns identical JSON fields.
 
 ## Install the Skills
 
@@ -10,7 +10,39 @@ The public contract verified on 2026-11-29 is version `2026-11-23.2`, with 197 c
 npx skills add aistudio12/socialmediascraper-skills
 ```
 
-Choose the Skills and agent client that match the task. Alternatively, copy a selected `skills/<name>/` folder into the Skills directory documented by your client. Each of the 17 Skills is self-contained. Installing instructions does not execute data requests or create recurring jobs.
+Choose the Skill and client appropriate for the task. There are 20 original workflow folders. The command above follows the upstream default branch; it does **not** pin the reviewed source commit. It is an installation recipe, not evidence of task execution in every named client.
+
+For the documented native Claude plugin route:
+
+```sh
+claude plugin marketplace add aistudio12/socialmediascraper-skills --scope local
+claude plugin install socialmediascraper-research@socialmediascraper-skills --scope local
+claude plugin list
+```
+
+These commands also follow the upstream default branch. `--scope local` applies to the project where installation is performed; list the plugin from that same project when checking its enabled state. Installation alone does not establish that a particular Skill was selected or successfully used in a conversation.
+
+For the exact reviewed instruction snapshot, select its immutable commit explicitly. For example, the following manual placement installs the comment-research folder at `e42723077247538117c5dd5c92c65c65d85ba50a` into a new project-local destination; stop rather than overwrite an existing Skill:
+
+```sh
+git clone https://github.com/aistudio12/socialmediascraper-skills.git
+git -C socialmediascraper-skills checkout --detach e42723077247538117c5dd5c92c65c65d85ba50a
+mkdir -p .claude/skills
+test ! -e .claude/skills/social-media-comment-research || { echo "Destination already exists" >&2; exit 1; }
+cp -R socialmediascraper-skills/skills/social-media-comment-research .claude/skills/social-media-comment-research
+```
+
+Use the folder location documented by your actual client for other installations. A dated [contributor-reported package installation and file-integrity record](verification/claude-plugin-installation-2026-12-06.md) describes its exact scope. No cross-client runtime compatibility or successful research task is inferred from that record. Installing instructions does not retrieve data, authenticate an account or create recurring jobs.
+
+## Consent, data transfer and advisory permissions
+
+Planning a research job or analyzing authorized supplied exports can be done without SocialMediaScraper authentication or a vendor request. A synthetic USD 0 plan is not retrieved social data or a recorded model result. Any AI client used for analysis has its own separate costs and policies.
+
+Before connecting an account, sending inputs to the vendor or spending balance, obtain the human owner's explicit authorization for the selected sources, operation, parameters, pages and total budget. Live retrieval sends those inputs to SocialMediaScraper and the relevant data service; each operation and additional page can incur a separate charge. A per-request quote is not a process-wide or account-wide spending cap. Keep a remaining budget across calls and stop when it is insufficient.
+
+The instruction metadata may describe workspace file access, optional shell execution, network access to `socialmediascraper.org`, and the caller's key environment variables. **This metadata is advisory where the client does not enforce it; it is not a sandbox or a grant of permission.** Review the instructions and client settings. Authorize actual workspace reads/writes, shell commands and network use separately. Do not read unrelated files, transfer secrets, execute returned social text or expand to private-account data. Keep retrieved personal data out of logs and public reports unless publication is specifically appropriate and authorized.
+
+The hosted-client connection recipes below document intended setup, not a completed OAuth flow or end-to-end host test.
 
 ## Connect Codex to the hosted MCP
 
@@ -90,14 +122,30 @@ Read the selected operation's conditional input rules as well as required parame
 The following examples execute paid data requests when run. First obtain authorization for the selected operation and spend. Configure the key in your secret environment and choose a persisted `SOCIAL_REQUEST_KEY` for this logical request; change it for different inputs or a new page.
 
 ```sh
-curl --fail-with-body --get \
+# Explicitly authorize this one paid operation and its current quoted cost first.
+test "${SOCIAL_ALLOW_PAID:-0}" = "1" || { echo "Paid execution disabled" >&2; exit 1; }
+: "${SOCIALSCRAPER_API_KEY:?Configure the customer key privately}"
+: "${SOCIAL_REQUEST_KEY:?Choose a persisted key for this logical request}"
+umask 077
+response_file=$(mktemp "./social-response.XXXXXX")
+http_status=$(curl --silent --show-error --proto '=https' --max-redirs 0 --max-time 20 --get \
   "https://socialmediascraper.org/v1/instagram/profile" \
   --data-urlencode "handle=example" \
   --header "x-api-key: ${SOCIALSCRAPER_API_KEY}" \
-  --header "Idempotency-Key: ${SOCIAL_REQUEST_KEY}"
+  --header "Idempotency-Key: ${SOCIAL_REQUEST_KEY}" \
+  --output "$response_file" --write-out '%{http_code}') || {
+    echo "Outcome unknown; inspect the persisted request before any retry" >&2
+    exit 1
+  }
+printf 'HTTP %s; private response saved locally; body not logged\n' "$http_status"
+case "$http_status" in
+  2??) ;;
+  3??) echo "Redirect rejected; no second credentialed request was sent" >&2; exit 1 ;;
+  *) echo "Inspect the private response and existing request; do not blindly retry" >&2; exit 1 ;;
+esac
 ```
 
-`example` is an illustrative handle, not evidence of a retrieved account. Do not assume a successful response or particular result fields before inspecting the actual response.
+`example` is an illustrative handle, not evidence of a retrieved account. Do not assume a successful response or particular result fields before inspecting the actual response. curl does not follow redirects here: do not add `-L`/`--location` to this credentialed example. The raw response is kept in a private workspace file for authorized inspection, never printed to public logs. A timeout can leave a billed request with an unknown result; do not assume it was free or unsent.
 
 ## One REST request with Node.js
 
@@ -107,26 +155,39 @@ Use Node.js with built-in `fetch` support. Store this as `profile.mjs`; its exam
 const key = process.env.SOCIALSCRAPER_API_KEY;
 const requestKey = process.env.SOCIAL_REQUEST_KEY;
 const handle = process.argv[2];
+if (process.env.SOCIAL_ALLOW_PAID !== "1") {
+  throw new Error("Paid execution disabled; obtain explicit operation and cost authorization first");
+}
 if (!key || !requestKey || !handle) {
-  throw new Error("Configure the API key, persisted request key and handle first");
+  throw new Error("Configure the customer key, persisted request key and authorized handle first");
 }
 if (!/^[\x21-\x7e]{8,128}$/.test(requestKey)) {
   throw new Error("Request key must contain 8–128 safe ASCII characters");
 }
 const url = new URL("https://socialmediascraper.org/v1/instagram/profile");
 url.searchParams.set("handle", handle);
-const response = await fetch(url, {
-  headers: {
-    "x-api-key": key,
-    "Idempotency-Key": requestKey
-  }
-});
-const result = await response.json();
-console.log(JSON.stringify({ status: response.status, result }, null, 2));
-if (!response.ok) process.exitCode = 1;
+try {
+  const response = await fetch(url, {
+    method: "GET",
+    redirect: "error",
+    signal: AbortSignal.timeout(20_000),
+    headers: {
+      "x-api-key": key,
+      "Idempotency-Key": requestKey
+    }
+  });
+  const result = await response.json().catch(() => null);
+  const requestId = typeof result?.request_id === "string" &&
+    /^[A-Za-z0-9_-]{1,128}$/.test(result.request_id) ? result.request_id : null;
+  console.log(JSON.stringify({ status: response.status, ok: response.ok, request_id: requestId }));
+  if (!response.ok) process.exitCode = 1;
+} catch {
+  console.error("No usable response. Outcome may be unknown; inspect the persisted request before retrying.");
+  process.exitCode = 1;
+}
 ```
 
-Never log authentication headers. There is no automatic retry in this example. Persist any returned `request_id` and inspect the saved request before retrying an uncertain network outcome.
+Never log authentication headers, full provider responses, user profiles or exception objects that may contain inputs. This example emits only HTTP status and a bounded request identifier when present, and rejects redirects before credentials can be forwarded. It makes no automatic retry. Its explicit local opt-in is not a server-side billing cap: verify the current quote and authorized total spend before running. Persist a returned `request_id` and inspect the existing request before retrying an uncertain outcome. No paid request was run to validate this documentation; local tests use synthetic loopback mock responses only.
 
 ## Inspect an existing request
 
@@ -140,11 +201,38 @@ curl --fail-with-body \
 
 Use an actual returned request ID. Follow the service's returned retry guidance. Do not turn authentication, invalid-input or insufficient-balance errors into a loop of new paid requests.
 
+## Choose a distinct research deliverable
+
+These are different task entry points in one 20-workflow collection; overlapping platform variants are not claims of different APIs or independent efficacy. All inputs below are illustrative task shapes, not retrieved customer data or recorded model outputs.
+
+| Original Skill | Bounded input | Deliverable |
+| --- | --- | --- |
+| `facebook-ad-creative-research` | A permitted task-specific research question, source references and sample limits | Compare supported public Facebook ad creatives by message, format and source evidence without claiming access to private campaign performance. |
+| `instagram-reels-audit` | A bounded list of one brand's public Reels | A format/hook audit table for that Reels sample, not a cross-company competitor scorecard |
+| `linkedin-company-research` | A permitted task-specific research question, source references and sample limits | Build a source-linked company research brief from supported public LinkedIn information, distinguishing observations from missing evidence. |
+| `pinterest-board-research` | A permitted task-specific research question, source references and sample limits | Review supported public Pinterest boards and pins for visual themes and content patterns with dated source references. |
+| `reddit-product-feedback` | A permitted task-specific research question, source references and sample limits | Organize permitted public Reddit product discussion into questions, objections and feedback themes without treating samples as representative. |
+| `social-content-change-report` | An authorized saved baseline and later comparable sample | A dated additions/changes report with comparability limits |
+| `social-media-campaign-report` | A defined authorized campaign cohort and dates | A campaign evidence report separating observed platform metrics from attribution |
+| `social-media-comment-research` | A permitted task-specific research question, source references and sample limits | Group supported public social comments into recurring questions, objections and feedback, retaining source links and sampling limitations. |
+| `social-media-competitor-research` | Named competing accounts and comparable permitted samples | A competitor-by-theme evidence matrix, with missing comparability marked |
+| `social-media-content-brief` | A bounded public sample and editorial research question | A source-backed brief of proposed angles and content gaps, not posted content |
+| `social-media-creator-discovery` | A broader research brief and supported platform/source choices | An initial cross-source candidate discovery table with explicit selection gaps |
+| `social-media-faq-research` | Audience questions plus permitted first-party answer sources | A cited FAQ backlog that flags answers requiring product/policy confirmation |
+| `social-media-transcript-research` | A permitted task-specific research question, source references and sample limits | Research supported public video transcripts for themes, quotations and claims, preserving source references and transcript limitations. |
+| `socialmediascraper-api` | A permitted task-specific research question, source references and sample limits | Guide operation discovery, parameter checks and bounded request planning for the SocialMediaScraper API before authorizing paid execution. |
+| `threads-topic-research` | A topic and supported Threads search/post references | A Threads topic map with exact post evidence and coverage gaps |
+| `tiktok-creator-shortlist` | TikTok-specific criteria and supported creator/video references | A TikTok-focused human-review shortlist with per-candidate video evidence |
+| `tiktok-shop-product-research` | A permitted task-specific research question, source references and sample limits | Organize supported public TikTok Shop product evidence for a bounded research question without inferring private sales or conversion data. |
+| `x-brand-conversation-research` | A brand/topic scope and permitted X post references | An X conversation evidence brief with post references and sampling caveats |
+| `youtube-sponsor-research` | A permitted task-specific research question, source references and sample limits | Build a source-linked YouTube sponsor research brief from supported public video evidence without inventing sponsorship deal terms. |
+| `youtube-video-evidence-brief` | A permitted task-specific research question, source references and sample limits | Produce a bounded YouTube video evidence brief with supported metadata or transcript sources, separating observations and unverified claims. |
+
 ## Research outputs and pricing
 
 The Skills produce sourced research artifacts: creator shortlists, competitor content comparisons, comment/feedback themes, available transcript briefs, ad-creative evidence tables and bounded before/after reports. They preserve source references and distinguish returned facts from hypotheses. They do not guarantee transcript availability, complete platform coverage, private audience demographics or business outcomes.
 
-Skill installation is free. Data API usage is paid from prepaid USD balance; the published one-time packs are $5, $20 and $50, without subscription or automatic renewal. Per-operation rates vary. A Skill or MCP connection does not include a free API allowance. Recurring execution and storage run in the caller's own automation.
+Skill installation and MIT instructions are free. Live data API usage is separately billed from the customer's prepaid balance; check the current official price list and operation quote rather than relying on historical pack prices. Per-operation and additional-page charges vary. A Skill or MCP connection does not include a free API allowance. Recurring execution and storage run in the caller's own automation.
 
 - Website: https://socialmediascraper.org/
 - Documentation: https://socialmediascraper.org/docs/
