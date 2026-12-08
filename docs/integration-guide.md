@@ -194,12 +194,29 @@ Never log authentication headers, full provider responses, user profiles or exce
 The official integration guide documents request-status inspection:
 
 ```sh
-curl --fail-with-body \
+# Inspect only a returned request ID you are authorized to access.
+: "${SOCIALSCRAPER_API_KEY:?Configure the customer key privately}"
+case "${SOCIAL_REQUEST_ID:-}" in
+  ''|*[!A-Za-z0-9_-]*) echo "Provide a valid returned request ID" >&2; exit 1 ;;
+esac
+umask 077
+response_file=$(mktemp "${TMPDIR:-/tmp}/social-request-status.XXXXXX") || exit 1
+http_status=$(curl --disable --silent --show-error --proto '=https' --max-redirs 0 --max-time 20 \
   "https://socialmediascraper.org/v1/requests/${SOCIAL_REQUEST_ID}" \
-  --header "x-api-key: ${SOCIALSCRAPER_API_KEY}"
+  --header "x-api-key: ${SOCIALSCRAPER_API_KEY}" \
+  --output "$response_file" --write-out '%{http_code}') || {
+    echo "Could not check the existing request; do not retry the paid operation blindly" >&2
+    exit 1
+  }
+printf 'HTTP %s; response saved for private inspection: %s\n' "$http_status" "$response_file"
+case "$http_status" in
+  2??) ;;
+  3??) echo "Redirect rejected; no second credentialed request was sent" >&2; exit 1 ;;
+  *) echo "Check the private response and follow the service retry guidance" >&2; exit 1 ;;
+esac
 ```
 
-Use an actual returned request ID. Follow the service's returned retry guidance. Do not turn authentication, invalid-input or insufficient-balance errors into a loop of new paid requests.
+Use an actual returned request ID. This example ignores local curl configuration and rejects redirects. Inspect the response privately and remove the temporary file when you are finished. Keep its contents out of shared logs and repository files. Follow the service's returned retry guidance. Do not turn authentication, invalid-input or insufficient-balance errors into a loop of new paid requests.
 
 ## Choose a distinct research deliverable
 
